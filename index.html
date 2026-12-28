@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="LAYR Digital Studio builds thoughtful, modern websites for local businesses. Simple design. Powerful presence.">
+  <title>LAYR® Digital Studio — Simple design. Powerful presence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #f4f0e8;
+      --paper: #fbf9f4;
+      --ink: #24231f;
+      --muted: #77736a;
+      --line: #ded8cc;
+      --accent: #9a7656;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 88px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; }
+    .brand-mark { font-family: "Playfair Display", Georgia, serif; font-size: 28px; letter-spacing: .13em; line-height: 1; }
+    .brand-sub { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+    nav { display: flex; gap: 32px; align-items: center; font-size: 12px; color: #514e47; }
+    nav a:hover, .text-link:hover { color: var(--accent); }
+    .nav-cta { border: 1px solid var(--ink); padding: 12px 17px; transition: .2s ease; }
+    .nav-cta:hover { background: var(--ink); color: var(--paper); }
+    .hero {
+      min-height: 620px; display: grid; grid-template-columns: 1.2fr .8fr;
+      align-items: center; gap: 60px; padding: 100px 0 110px;
+    }
+    .eyebrow { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif; font-weight: 500;
+      font-size: clamp(54px, 7vw, 88px); line-height: .99; letter-spacing: -.045em;
+      max-width: 720px; margin: 25px 0;
+    }
+    h1 em { color: var(--accent); font-weight: 500; }
+    .hero-copy { color: #68645b; font-size: 16px; line-height: 1.8; max-width: 480px; }
+    .actions { display: flex; align-items: center; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 12px;
+      background: var(--ink); color: var(--paper); padding: 16px 22px;
+      font-size: 12px; font-weight: 600; letter-spacing: .04em; border: 1px solid var(--ink);
+      transition: .2s ease;
+    }
+    .button:hover { background: transparent; color: var(--ink); }
+    .text-link { font-size: 12px; border-bottom: 1px solid #aaa397; padding-bottom: 5px; }
+    .hero-art { min-height: 370px; position: relative; display: grid; place-items: center; }
+    .orbit { width: min(100%, 380px); aspect-ratio: 1; border: 1px solid #cfc7b9; border-radius: 50%; position: relative; display: grid; place-items: center; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid #d8d0c3; border-radius: 50%; }
+    .orbit:before { inset: 34px; }
+    .orbit:after { inset: 72px; }
+    .orbit-core { width: 145px; height: 145px; background: #e9e2d6; border-radius: 50%; display: grid; place-items: center; font-family: "Playfair Display", Georgia, serif; font-size: 35px; letter-spacing: .14em; z-index: 1; }
+    .orbit-note { position: absolute; right: -8px; bottom: 44px; background: var(--paper); border: 1px solid var(--line); padding: 14px 17px; font-size: 10px; line-height: 1.6; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 52px; }
+    h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(38px, 5vw, 58px); letter-spacing: -.035em; margin: 14px 0 0; }
+    .section-intro { max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service { padding: 30px 28px 34px 0; min-height: 205px; }
+    .service + .service { border-left: 1px solid var(--line); padding-left: 28px; }
+    .number { font-size: 10px; color: var(--accent); letter-spacing: .12em; }
+    h3 { font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 500; margin: 28px 0 12px; }
+    .service p, .step p { color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 290px; margin: 0; }
+    .statement { background: var(--ink); color: var(--paper); padding: 90px 0; }
+    .statement-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .statement .eyebrow { color: #c2a486; }
+    .statement h2 { font-size: clamp(38px, 5vw, 62px); max-width: 700px; margin: 0; }
+    .statement p { color: #c2bdb3; line-height: 1.9; font-size: 13px; max-width: 450px; margin: 25px 0 0; }
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+    .step { border-top: 1px solid var(--line); padding-top: 22px; }
+    .step h3 { margin: 24px 0 12px; }
+    .contact { background: var(--paper); padding: 90px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .contact h2 { max-width: 550px; }
+    .contact-copy { color: var(--muted); line-height: 1.8; font-size: 13px; max-width: 420px; margin-top: 22px; }
+    .contact-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .contact-row { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .contact-row span:last-child { color: var(--accent); font-size: 11px; }
+    footer { padding: 28px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+    .footer-links { display: flex; gap: 20px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .topbar { min-height: 74px; }
+      nav { gap: 15px; }
+      nav a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 10px 12px; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding: 76px 0 80px; }
+      .hero-art { min-height: 300px; }
+      .orbit { width: 290px; }
+      .orbit-core { width: 115px; height: 115px; font-size: 28px; }
+      .orbit-note { right: 0; bottom: 20px; }
+      .section { padding: 75px 0; }
+      .section-head { display: block; margin-bottom: 35px; }
+      .section-intro { margin-top: 20px; }
+      .services, .process { grid-template-columns: 1fr; }
+      .service { min-height: auto; padding: 25px 0; }
+      .service + .service { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .statement { padding: 70px 0; }
+      .statement-inner, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .contact { padding: 70px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="LAYR Digital Studio home">
+      <span class="brand-mark">LAYR<span style="letter-spacing:0">.</span></span>
+      <span class="brand-sub">Digital Studio</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact" class="nav-cta">Start a project ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Independent digital studio</div>
+        <h1>Make your business<br>feel <em>at home</em> online.</h1>
+        <p class="hero-copy">We design and build clear, considered websites for local businesses ready to make a stronger first impression.</p>
+        <div class="actions">
+          <a class="button whatsapp-link" href="#" target="_blank" rel="noopener">Discuss your website <span>↗</span></a>
+          <a class="text-link" href="#services">Explore what we do</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="LAYR visual mark">
+        <div class="orbit">
+          <div class="orbit-core">LAYR.</div>
+          <div class="orbit-note">Simple design<br>Powerful presence</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">What we do</div>
+            <h2>A better first<br>impression.</h2>
+          </div>
+          <p class="section-intro">Your website should make it easy for people to understand what you offer, trust your business and take the next step.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="number">01 / STRATEGY</div>
+            <h3>Clear direction</h3>
+            <p>We organise the essentials—your offer, your story and the information customers need.</p>
+          </article>
+          <article class="service">
+            <div class="number">02 / DESIGN</div>
+            <h3>Thoughtful design</h3>
+            <p>Clean layouts and considered typography that give your business a consistent online presence.</p>
+          </article>
+          <article class="service">
+            <div class="number">03 / DEVELOPMENT</div>
+            <h3>Responsive websites</h3>
+            <p>Fast-loading, mobile-friendly pages designed to work smoothly across modern devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="approach">
+      <div class="wrap statement-inner">
+        <div class="eyebrow">The LAYR approach</div>
+        <div>
+          <h2>Good digital work should feel simple.</h2>
+          <p>No unnecessary clutter. No confusing journeys. Just a useful, well-made website that helps customers find your business, understand what you do and get in touch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">How it works</div>
+            <h2>From first chat<br>to launch.</h2>
+          </div>
+          <p class="section-intro">A straightforward process, with clear communication at each stage.</p>
+        </div>
+        <div class="process">
+          <article class="step">
+            <div class="number">01</div>
+            <h3>Discover</h3>
+            <p>We learn about your business, customers and what the website needs to achieve.</p>
+          </article>
+          <article class="step">
+            <div class="number">02</div>
+            <h3>Build</h3>
+            <p>We shape the content and design, then develop a responsive website for review.</p>
+          </article>
+          <article class="step">
+            <div class="number">03</div>
+            <h3>Launch</h3>
+            <p>After testing and approval, your website is ready to be published.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Have a project in mind?</div>
+          <h2>Let's build your online presence.</h2>
+          <p class="contact-copy">Tell us a little about your business and what you need. Start with a message—no complicated brief required.</p>
+          <div class="actions">
+            <a class="button whatsapp-link" href="#" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a class="contact-row" href="https://www.instagram.com/layr.3/" target="_blank" rel="noopener">
+            <span>Instagram</span><span>@layr.3 ↗</span>
+          </a>
+          <a class="contact-row whatsapp-link" href="#" target="_blank" rel="noopener">
+            <span>WhatsApp</span><span>Start a conversation ↗</span>
+          </a>
+          <div class="contact-row">
+            <span>Based in</span><span>Your city, India</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> LAYR® Digital Studio. All rights reserved.</span>
+      <span>Simple design. Powerful presence.</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/layr.3/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // SETUP: Replace this with your WhatsApp number in international format.
+    // India example: 919876543210 (country code + number, no +, spaces or dashes).
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+    const message = encodeURIComponent("Hi LAYR, I'd like to discuss a website for my business.");
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+    document.querySelectorAll(".whatsapp-link").forEach(link => {
+      link.href = whatsappUrl;
+      link.addEventListener("click", event => {
+        if (WHATSAPP_NUMBER.includes("X")) {
+          event.preventDefault();
+          alert("Add your WhatsApp number in index.html first. See the SETUP comment near the bottom of the file.");
+        }
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
